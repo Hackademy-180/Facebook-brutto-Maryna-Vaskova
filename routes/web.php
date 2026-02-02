@@ -25,6 +25,16 @@ Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
 // Mostra un singolo post (detalio)
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 
+// Edit post
+Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->middleware('auth')->name('posts.edit');
+
+// Update post
+Route::put('/posts/{post}', [PostController::class, 'update'])->middleware('auth')->name('posts.update');
+
+// Delete post
+Route::delete('/posts/{post}', [PostController::class, 'destroy'])->middleware('auth')->name('posts.destroy');
+
+
 // Profile routes
 Route::get('/profiles/create', [ProfileController::class, 'create'])->name('profiles.create');
 Route::post('/profiles', [ProfileController::class, 'store'])->name('profiles.store');

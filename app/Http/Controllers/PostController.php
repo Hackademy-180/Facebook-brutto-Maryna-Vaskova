@@ -14,7 +14,7 @@ class PostController extends Controller
 // Homepage – tutti i posts
 public function index()
 {
-$posts = Post::all();
+$posts = Post::orderBy('created_at', 'desc')->get();
 return view('posts.index', compact('posts'));
 }
 
@@ -74,7 +74,11 @@ return view('posts.show', compact('post'));
 // Form per modificare un post
 public function edit(Post $post)
 {
-return view('posts.edit', compact('post'));
+if (Auth::id() !== $post->user_id) {
+        abort(403);
+    }
+
+    return view('posts.edit', compact('post'));
 }
 
 /**
@@ -82,8 +86,32 @@ return view('posts.edit', compact('post'));
 */
 public function update(Request $request, Post $post)
 {
-//
+    if (Auth::id() !== $post->user_id) {
+        abort(403);
+    }
+
+    $validated = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'image' => 'nullable|image|max:2048',
+    ]);
+
+    $post->title = $validated['title'];
+    $post->description = $validated['description'] ?? null;
+
+    if ($request->hasFile('image')) {
+        $imageName = time() . '_' . $request->image->getClientOriginalName();
+        $request->image->move(public_path('post-images'), $imageName);
+        $post->image = 'post-images/' . $imageName;
+    }
+
+    $post->save();
+
+    return redirect()
+        ->route('posts.index')
+        ->with('success', 'Post updated successfully');
 }
+
 
 /**
 * Remove the specified resource from storage.
@@ -91,7 +119,14 @@ public function update(Request $request, Post $post)
 // Elimina un post
 public function destroy(Post $post)
 {
-$post->delete();
-return redirect()->route('posts.index')->with('success', 'Post deleted successfully.');
+    if (Auth::id() !== $post->user_id) {
+        abort(403);
+    }
+
+    $post->delete();
+
+    return redirect()
+        ->route('posts.index')
+        ->with('success', 'Post deleted successfully');
 }
 }

@@ -1,6 +1,7 @@
 body{
     background-color: #dbdee4;
     color: #0d3469;
+    margin-bottom: 20px;
 }
 
 .nav-logo{
@@ -13,4 +14,33 @@ body{
 
 .bg-body-tertiary{
     background-color: #19519e !important;
+}
+
+.navbar-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nav-link i {
+    color: white;
+}
+
+.navbar-nav {
+    padding-right: 15px;
+}
+
+/* responsive navbar */
+@media (max-width: 700px) {
+
+    .navbar-search {
+        display: none !important;
+    }
+    .navbar-username {
+        display: none;
+    }
+    .icons-center {
+        margin-left: auto;
+    }
 }
