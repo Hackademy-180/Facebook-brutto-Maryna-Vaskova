@@ -27,9 +27,14 @@
                         
                         <p>
                             by
-                            <a href="#">
+                            @if($post->user->profile)
+                            <a href="{{ route('profiles.show', $post->user->profile) }}">
                                 {{ $post->user->name }}
                             </a>
+                            @else
+                            <span>{{ $post->user->name }}</span>
+                            @endif
+                            
                             | {{ $post->created_at->format('d/m/Y') }}
                         </p>
                         @auth

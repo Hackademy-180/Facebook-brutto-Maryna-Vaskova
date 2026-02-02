@@ -5,10 +5,15 @@
         <h1 class="mb-3">{{ $profile->user->name }}</h1>
         
         <!-- Avatar -->
-        @if($profile->avatar)
-        <img src="{{ asset('storage/' . $profile->avatar) }}" 
-        class="rounded-circle mb-3" width="100" height="100" alt="Avatar">
-        @endif
+        <img
+    src="{{ $profile->avatar
+        ? asset('storage/' . $profile->avatar)
+        : asset('media/default-avatar.png') }}"
+    class="rounded-circle mb-3"
+    width="100"
+    height="100"
+    alt="Avatar">
+
         
         <!-- Bio -->
         <p>{{ $profile->bio }}</p>
