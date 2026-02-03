@@ -65,7 +65,9 @@ $validated = $request->validate([
 // Mostra un singolo post (detalio)
 public function show(Post $post)
 {
-return view('posts.show', compact('post'));
+$comments = $post->comments->sortByDesc('created_at')->take(6);
+
+    return view('posts.show', compact('post', 'comments'));
 }
 
 /**

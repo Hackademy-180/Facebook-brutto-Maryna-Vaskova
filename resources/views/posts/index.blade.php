@@ -37,6 +37,12 @@
                             
                             | {{ $post->created_at->format('d/m/Y') }}
                         </p>
+                        <p class="text-muted mb-0">
+                            <a href="{{ route('posts.show', $post) }}" class="text-secondary text-decoration-none">
+                                {{ $post->comments->count() }}
+                                {{ $post->comments->count() === 1 ? 'comment' : 'comments' }}
+                            </a>
+                        </p>
                         @auth
                         @if(Auth::id() === $post->user_id)
                         <div class="mt-2 d-flex gap-3">
