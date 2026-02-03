@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Profile;
+use App\Models\Post;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -60,5 +62,9 @@ public function comments()
     return $this->hasMany(Comment::class);
 }
 
+public function favoritePosts(): BelongsToMany
+{
+    return $this->belongsToMany(Post::class, 'post_user')->withTimestamps();
+}
 
 }

@@ -23,6 +23,7 @@
         @if(Auth::id() === $profile->user_id)
         <a href="{{ route('profiles.edit', $profile) }}" class="btn btn-primary mb-2">Edit Profile</a>
         <a href="{{ route('posts.create') }}" class="btn btn-success mb-2">Create Post</a>
+        <a href="{{ route('posts.favorites') }}"class="btn btn-outline-secondary mb-2">My Favorites</a>
         @endif
         @endauth
         <section class="row justify-content-center">
@@ -34,8 +35,26 @@
                 <ul class="list-group mt-2">
                     @foreach($profile->user->posts as $post)
                     <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
                         <h5>{{ $post->title }}</h5>
                     </h5>
+                            </div>
+                    @auth
+                            <div class=" d-flex col-12 col-md-6 justify-content-end">
+                                <form action="{{ route('posts.favorite', $post) }}" method="POST">
+                                    @csrf
+                                    <button class="btn p-0">
+                                        @if(Auth::user()->favoritePosts->contains($post->id))
+                                        ❤️
+                                        @else
+                                        🤍
+                                        @endif
+                                    </button>
+                                </form>
+                            </div>
+                            @endauth
+                        </div>
                     
                     @if($post->description)
                     <p>{{ $post->description }}</p>

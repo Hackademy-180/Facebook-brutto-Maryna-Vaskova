@@ -2,8 +2,26 @@
     <x-navbar/>
     <main class="container">
         <section class="row justify-content-center">
-            <article class="col-12 col-md-8">
-                <h1 class="my-4">{{ $post->title }}</h1>
+            <article class="col-12 col-md-8 bg-light">
+                <div class="row">
+                            <div class="col-12 col-md-6">
+                <h3 class="my-4">{{ $post->title }}</h3>
+                            </div>
+                            @auth
+                            <div class=" d-flex col-12 col-md-6 justify-content-end align-items-center">
+                                <form action="{{ route('posts.favorite', $post) }}" method="POST">
+                                    @csrf
+                                    <button class="btn p-0">
+                                        @if(Auth::user()->favoritePosts->contains($post->id))
+                                        ❤️
+                                        @else
+                                        🤍
+                                        @endif
+                                    </button>
+                                </form>
+                            </div>
+                            @endauth
+                </div>
                 <p>{{ $post->description }}</p>
                 
                 {{-- Image (from public/posts) --}}

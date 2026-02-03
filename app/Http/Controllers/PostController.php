@@ -131,4 +131,14 @@ public function destroy(Post $post)
         ->route('posts.index')
         ->with('success', 'Post deleted successfully');
 }
+
+public function favorites()
+{
+    $posts = Auth::user()
+    ->favoritePosts()
+    ->latest()
+    ->get();
+
+    return view('posts.favorites', compact('posts'));
+}
 }

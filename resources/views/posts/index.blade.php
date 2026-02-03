@@ -12,12 +12,29 @@
                 @foreach ($posts as $post)
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h3>
-                            <a href="{{ route('posts.show', $post) }}">
-                                {{ $post->title }}
-                            </a>
-                        </h3>
-                        
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <h3>
+                                    <a href="{{ route('posts.show', $post) }}">
+                                        {{ $post->title }}
+                                    </a>
+                                </h3>
+                            </div>
+                            @auth
+                            <div class=" d-flex col-12 col-md-6 justify-content-end">
+                                <form action="{{ route('posts.favorite', $post) }}" method="POST">
+                                    @csrf
+                                    <button class="btn p-0">
+                                        @if(Auth::user()->favoritePosts->contains($post->id))
+                                        ❤️
+                                        @else
+                                        🤍
+                                        @endif
+                                    </button>
+                                </form>
+                            </div>
+                            @endauth
+                        </div>
                         <p>{{ $post->description }}</p>
                         
                         {{-- Image (from public/posts) --}}
@@ -43,6 +60,7 @@
                                 {{ $post->comments->count() === 1 ? 'comment' : 'comments' }}
                             </a>
                         </p>
+                        
                         @auth
                         @if(Auth::id() === $post->user_id)
                         <div class="mt-2 d-flex gap-3">
